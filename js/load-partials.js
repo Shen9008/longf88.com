@@ -165,14 +165,22 @@
                 var footerHtml = rewriteLinks(parts[1]);
                 var headerPh = document.getElementById('partial-header');
                 var footerPh = document.getElementById('partial-footer');
-                if (headerPh) {
-                    var temp = document.createElement('div');
-                    temp.innerHTML = headerHtml;
-                    var parent = headerPh.parentNode;
-                    while (temp.firstChild) parent.insertBefore(temp.firstChild, headerPh);
-                    headerPh.remove();
+                if (headerPh && !headerPh.querySelector('.header')) {
+                    headerPh.outerHTML = headerHtml;
                 }
-                if (footerPh) footerPh.outerHTML = footerHtml;
+                return fetch(base + 'partials/site-disclaimer.fragment', {
+                    credentials: 'same-origin',
+                    cache: 'no-store'
+                }).then(function (r) { return r.text(); }).then(function (disclaimerHtml) {
+                    var mainEl = document.getElementById('main-content');
+                    if (mainEl && !document.querySelector('.site-disclaimer')) {
+                        mainEl.insertAdjacentHTML('beforebegin', rewriteLinks(disclaimerHtml));
+                    }
+                }).catch(function () {}).then(function () {
+                    if (footerPh && !footerPh.querySelector('.footer')) {
+                        footerPh.outerHTML = footerHtml;
+                    }
+                });
                 setActiveNav();
                 applySignupLinks(document);
 

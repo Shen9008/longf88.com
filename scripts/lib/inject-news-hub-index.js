@@ -37,7 +37,8 @@ function injectNewsHubIndex(opts = {}) {
 
   blogs = sortPostsByRecency(blogs).filter((p) => (p.slug || '').trim());
 
-  const items = blogs
+  const crawlSample = blogs.slice(0, 48);
+  const items = crawlSample
     .map((p) => {
       const slug = String(p.slug).trim();
       const title = escapeHtml(p.title || slug);
@@ -49,8 +50,8 @@ function injectNewsHubIndex(opts = {}) {
         <section class="section news-hub__index" aria-labelledby="news-index-title">
             <div class="container">
                 <header class="section__header">
-                    <h2 id="news-index-title" class="section__title">All guides</h2>
-                    <p class="section__desc">${blogs.length} articles on LongFu88 play, payments and safer habits.</p>
+                    <h2 id="news-index-title" class="section__title">Browse the library</h2>
+                    <p class="section__desc">${blogs.length} articles on LongFu88 play, payments and safer habits. Use the paginated list above or the <a href="/sitemap.xml">XML sitemap</a> for full coverage.</p>
                 </header>
                 <ul class="news-hub__index-list">
 ${items}

@@ -131,9 +131,10 @@ function buildArticleJsonLdScript(origin, blogSeg, normalized, faqItems) {
   const webpageId = `${pageUrl}#webpage`;
   const articleId = `${pageUrl}#article`;
   const title = normalized.title;
-  const pageName = normalized.meta_title || title;
+  const pageName = title;
   const description = normalized.meta_description || normalized.excerpt || '';
   const shareImage = resolveBlogImageUrl(origin, normalized);
+  const authorId = `${origin}/#editorial-team`;
 
   const datePublished = toSchemaDateTime(normalized.published_date);
   const dateModified = toSchemaDateTime(
@@ -143,23 +144,14 @@ function buildArticleJsonLdScript(origin, blogSeg, normalized, faqItems) {
 
   const graph = [
     {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: 'longf88.com',
-      url: `${origin}/`,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${origin}/images/logo.png`,
-        width: 229,
-        height: 50,
-      },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'customer support',
-        email: 'support@longf88.com',
-        url: `${origin}/help`,
-        availableLanguage: ['en'],
-      },
+      '@type': 'Person',
+      '@id': authorId,
+      name: 'LongFu88 Editorial Team',
+      url: `${origin}/authors/`,
+      jobTitle: 'Independent casino and sportsbook editors',
+      description:
+        'Researchers who document LongFu88 slots, live casino, sportsbook and ASEAN payment rails for longf88.com.',
+      worksFor: { '@id': orgId },
     },
     {
       '@type': 'WebPage',
@@ -182,7 +174,7 @@ function buildArticleJsonLdScript(origin, blogSeg, normalized, faqItems) {
       description,
       datePublished,
       dateModified: dateModified || datePublished,
-      author: { '@id': orgId },
+      author: { '@id': authorId },
       publisher: { '@id': orgId },
       image: {
         '@type': 'ImageObject',
@@ -255,6 +247,8 @@ function renderArticle(normalized, opts = {}) {
   const articleBody = opts.blogs?.length
     ? injectInternalLinks(articleBodyRaw, opts.blogs, normalized.slug, {
         relatedSlugs: new Set(normalized.related_posts || []),
+        maxLinks: 14,
+        maxHubLinks: 5,
       })
     : articleBodyRaw;
   const jsonLdScript = buildArticleJsonLdScript(origin, blogSeg, normalized, opts.faqItems || normalized.faq || []);

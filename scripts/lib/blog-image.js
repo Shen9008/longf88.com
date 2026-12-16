@@ -1,7 +1,8 @@
 'use strict';
 
 /** Site-relative path used when Strapi (or blogs.json) has no featured image. */
-const DEFAULT_BLOG_IMAGE = 'images/blog-default.png';
+/** ASEAN-focused editorial hero when Strapi has no featured image. */
+const DEFAULT_BLOG_IMAGE = 'images/hero-malaysia.webp';
 
 const STRAPI_MEDIA_FIELDS = [
   'featuredImage',

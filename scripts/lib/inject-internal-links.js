@@ -1,6 +1,7 @@
 'use strict';
 
 const { getBlogSegment } = require('./site-origin.js');
+const { HUB_PHRASE_LINKS } = require('./linking-config.js');
 
 const EXCLUDED_PHRASES = new Set([
   'mansion88', 'casino', 'slots', 'online casino', 'live casino',
@@ -22,7 +23,8 @@ function injectInternalLinks(html, blogs, currentSlug, opts = {}) {
   const segment = getBlogSegment();
   const pathPrefix = `/${segment}/`;
 
-  const maxLinks = opts.maxLinks ?? 10;
+  const maxLinks = opts.maxLinks ?? 14;
+  const maxHubLinks = opts.maxHubLinks ?? 5;
   const maxPerSlug = opts.maxPerSlug ?? 1;
   const relatedSlugs = opts.relatedSlugs instanceof Set
     ? opts.relatedSlugs
@@ -136,7 +138,60 @@ function injectInternalLinks(html, blogs, currentSlug, opts = {}) {
     });
   }
 
+  result = injectHubPhraseLinks(result, { maxHubLinks, excludedPhrases: excluded });
+
   return result;
 }
 
-module.exports = { injectInternalLinks };
+function injectHubPhraseLinks(html, opts = {}) {
+  const maxHubLinks = opts.maxHubLinks ?? 5;
+  const excluded = opts.excludedPhrases || new Set();
+  let result = html;
+  let count = 0;
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function isInsideAnchor(textBeforeMatch) {
+    const lastOpen = Math.max(textBeforeMatch.lastIndexOf('<a '), textBeforeMatch.lastIndexOf('<a>'));
+    const lastClose = textBeforeMatch.lastIndexOf('</a>');
+    if (lastOpen === -1) return false;
+    return lastClose === -1 || lastOpen > lastClose;
+  }
+
+  function isInsideHeading(textBeforeMatch) {
+    const tags = ['<h1', '<h2', '<h3', '<h4', '<h5', '<h6'];
+    const closeTags = ['</h1>', '</h2>', '</h3>', '</h4>', '</h5>', '</h6>'];
+    const lastOpen = Math.max(...tags.map((t) => textBeforeMatch.lastIndexOf(t)));
+    const lastClose = Math.max(...closeTags.map((t) => textBeforeMatch.lastIndexOf(t)));
+    if (lastOpen === -1) return false;
+    return lastClose === -1 || lastOpen > lastClose;
+  }
+
+  const sorted = [...HUB_PHRASE_LINKS].sort((a, b) => b.phrase.length - a.phrase.length);
+  const linkedPaths = new Set();
+
+  for (const { phrase, path } of sorted) {
+    if (count >= maxHubLinks) break;
+    if (linkedPaths.has(path)) continue;
+    if (excluded.has(phrase.toLowerCase())) continue;
+    if (result.includes(`href="${path}"`) || result.includes(`href="${path}/"`)) continue;
+
+    const re = new RegExp(escapeRegex(phrase), 'i');
+    let replaced = false;
+    result = result.replace(re, (match, offset, full) => {
+      if (replaced) return match;
+      const before = full.substring(0, offset);
+      if (isInsideAnchor(before) || isInsideHeading(before)) return match;
+      replaced = true;
+      count += 1;
+      linkedPaths.add(path);
+      return `<a href="${path}">${match}</a>`;
+    });
+  }
+
+  return result;
+}
+
+module.exports = { injectInternalLinks, injectHubPhraseLinks };

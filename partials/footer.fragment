@@ -1,16 +1,19 @@
-<footer class="footer">
+<footer class="footer" role="contentinfo">
     <div class="container">
         <div class="footer__mast">
             <div class="footer__brand">
                 <a href="/" class="logo logo--footer" aria-label="LongFu88 home">
-                    <img class="logo__img logo__img--footer" src="images/logo.png" width="229" height="50" alt="LongFu88 casino and sportsbook — longf88.com" loading="lazy" decoding="async">
+                    <img class="logo__img logo__img--footer" src="images/logo.png" width="229" height="50" alt="LongFu88 casino and sportsbook — longf88.com" decoding="async">
                 </a>
-                <p class="footer__tagline"><strong>LongFu88</strong> casino &amp; sportsbook guides for Southeast Asia on <strong>longf88.com</strong> &mdash; slots (~940+), live dealers, Asian handicaps and ~17 payment families in plain English for anyone searching LongFu88, Long Fu&nbsp;88 or <em>longfu88</em>.</p>
+                <p class="footer__tagline">longf88.com is an independent LongFu88 player guide for Singapore, Malaysia, Indonesia, Vietnam and Thailand — ASEAN payment rails, mobile live-dealer sessions, and plain-English cashier explainers. <strong>18+ only</strong>.</p>
                 <p class="footer__note">Editorial hub only. Registration, KYC and real-money play stay on authenticated LongFu88 apps. Offers vary by market &mdash; confirm in your account. <strong>18+ only</strong>; treat play as budgeted entertainment.</p>
                 <div class="footer__chips">
                     <a class="footer__chip" href="/about">About this site</a>
-                    <a class="footer__chip" href="about.html#contact">Contact</a>
-                    <a class="footer__chip" href="https://github.com/Shen9008/longf88.com" target="_blank" rel="noopener noreferrer">Site source</a>
+                    <a class="footer__chip" href="/authors/">Authors</a>
+                    <a class="footer__chip" href="/privacy">Privacy policy</a>
+                    <a class="footer__chip" href="/editorial-policy">Editorial policy</a>
+                    <a class="footer__chip" href="/about#contact">Contact</a>
+                    <a class="footer__chip" href="https://github.com/Shen9008/longf88.com" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
             </div>
             <a class="footer__mail" href="mailto:support@longf88.com">
@@ -24,7 +27,7 @@
 
         <div class="footer__panels">
             <nav class="footer__panel" aria-labelledby="footer-nav-play">
-                <h2 class="footer__panel-title" id="footer-nav-play"><svg class="icon footer__panel-icon" aria-hidden="true" width="16" height="16"><use href="#icon-slots"/></svg> Play</h2>
+                <h2 class="footer__panel-title" id="footer-nav-play"><svg class="icon footer__panel-icon" aria-hidden="true" width="16" height="16"><use href="#icon-slots"/></svg> Play on LongFu88</h2>
                 <ul class="footer__links">
                     <li><a href="/slots">Online slots</a></li>
                     <li><a href="/live-casino">Live casino</a></li>
@@ -40,15 +43,17 @@
                     <li><a href="/licensing">Licensing &amp; trust</a></li>
                     <li><a href="/help">Help centre</a></li>
                     <li><a href="/about">About this site</a></li>
-                    <li><a href="sitemap.xml">XML sitemap</a></li>
+                    <li><a href="/authors/">Authors</a></li>
+                    <li><a href="/editorial-policy">Editorial policy</a></li>
+                    <li><a href="/sitemap.xml">XML sitemap</a></li>
                 </ul>
             </nav>
             <nav class="footer__panel" aria-labelledby="footer-nav-safety">
-                <h2 class="footer__panel-title" id="footer-nav-safety"><svg class="icon footer__panel-icon" aria-hidden="true" width="16" height="16"><use href="#icon-shield"/></svg> Safety</h2>
+                <h2 class="footer__panel-title" id="footer-nav-safety"><svg class="icon footer__panel-icon" aria-hidden="true" width="16" height="16"><use href="#icon-shield"/></svg> Safety &amp; trust</h2>
                 <ul class="footer__links">
                     <li><a href="/responsible-gambling">Responsible gambling</a></li>
                     <li><a href="/terms">Terms &amp; conditions</a></li>
-                    <li><a href="/privacy">Privacy</a></li>
+                    <li><a href="/privacy">Privacy policy</a></li>
                 </ul>
             </nav>
         </div>
@@ -69,6 +74,7 @@
                     <ul class="footer__resource-links">
                         <li><a href="https://www.begambleaware.org" target="_blank" rel="nofollow noopener noreferrer">BeGambleAware</a></li>
                         <li><a href="https://www.gamblingtherapy.org" target="_blank" rel="nofollow noopener noreferrer">Gambling Therapy</a></li>
+                        <li><a href="https://www.ncpgambling.org" target="_blank" rel="nofollow noopener noreferrer">NCPG (US)</a></li>
                         <li><a href="https://www.responsiblegambling.org" target="_blank" rel="nofollow noopener noreferrer">Responsible Gambling Council</a></li>
                     </ul>
                 </div>
@@ -85,15 +91,26 @@
                     <ul class="footer__resource-links">
                         <li><a href="https://www.ecogra.org" target="_blank" rel="nofollow noopener noreferrer">eCOGRA</a></li>
                         <li><a href="https://www.gaminglabs.com" target="_blank" rel="nofollow noopener noreferrer">GLI</a></li>
-                        <li><a href="https://www.ibia.bet" target="_blank" rel="nofollow noopener noreferrer">IBIA</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/International_Betting_Integrity_Association" target="_blank" rel="nofollow noopener noreferrer">IBIA</a></li>
                     </ul>
                 </div>
             </div>
         </div>
 
+        <nav class="footer-spin96-network footer-fun88-network" aria-label="Fun88 Cambodia guide" data-FUN88_CAMBODIA_NETWORK_LINKS="true">
+            <p class="footer-spin96-network__label">Cambodia-focused casino &amp; sports guide (affiliate / informational):</p>
+            <div class="footer-spin96-network__links">
+                <a href="https://fun88cambodia.com/" rel="noopener">Fun88 Cambodia guide</a>
+                <a href="https://fun88cambodia.com/km/" rel="noopener">Fun88 ខ្មែរ (Khmer hub)</a>
+                <a href="https://fun88cambodia.com/payments" rel="noopener">Cambodia casino payments</a>
+                <a href="https://fun88cambodia.com/news/responsible-gambling-cambodia" rel="noopener">Responsible gambling (KH)</a>
+                <a href="https://fun88cambodia.com/news/online-casino-cambodia-guide" rel="noopener">Online casino Cambodia guide</a>
+            </div>
+        </nav>
+
         <div class="footer__bottom">
             <p class="footer__copy">&copy; 2026 longf88.com. Informational content for eligible adults only.</p>
-            <p class="footer__legal"><a href="/terms">Terms</a><span aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span aria-hidden="true">&middot;</span><a href="/responsible-gambling">Responsible gambling</a></p>
+            <p class="footer__legal"><a href="/terms">Terms</a><span aria-hidden="true">&middot;</span><a href="/privacy">Privacy policy</a><span aria-hidden="true">&middot;</span><a href="/editorial-policy">Editorial policy</a><span aria-hidden="true">&middot;</span><a href="/responsible-gambling">Responsible gambling</a></p>
         </div>
     </div>
 </footer>

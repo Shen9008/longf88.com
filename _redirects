@@ -25,9 +25,6 @@ https://www.longf88.com/* https://longf88.com/:splat 301
 # Legacy /blog/ articles → /news/{slug}/
 /blog/:slug.html https://longf88.com/news/:slug/ 301
 
-# News trailing slash
-/news https://longf88.com/news/ 301
-
 # Hub .html aliases → extensionless (covers CF/internal links still using .html)
 /slots.html https://longf88.com/slots 301
 /live-casino.html https://longf88.com/live-casino 301
@@ -40,3 +37,4 @@ https://www.longf88.com/* https://longf88.com/:splat 301
 /responsible-gambling.html https://longf88.com/responsible-gambling 301
 /terms.html https://longf88.com/terms 301
 /privacy.html https://longf88.com/privacy 301
+/editorial-policy.html https://longf88.com/editorial-policy 301

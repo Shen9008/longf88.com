@@ -20,7 +20,15 @@
     "fix:encoding": "node scripts/fix-encoding.js",
     "articles:refresh": "node scripts/refresh-article-pages.js",
     "indexnow:submit": "node scripts/submit-indexnow.js",
-    "deploy": "wrangler pages deploy . --project-name longf88 --branch main --commit-dirty=true",
+    "seo:patch": "node scripts/apply-seo-audit-fixes.js",
+    "seo:quick-wins": "node scripts/apply-seo-quick-wins.js",
+    "seo:edge-refactor": "node scripts/apply-seo-edge-refactor.js",
+    "seo:sitemap": "node -e \"require('./scripts/lib/generate-sitemap.js').generateSitemap(); console.log('sitemap ok');\"",
+    "seo:linking": "node scripts/apply-seo-linking.js",
+    "seo:predeploy": "npm run seo:edge-refactor && npm run seo:quick-wins && npm run seo:linking && npm run seo:chrome && npm run seo:sitemap",
+    "seo:chrome": "node -e \"const r=require('./scripts/lib/inject-seo-chrome.js').injectSeoChrome(); console.log('Static chrome injected into '+r.count+'/'+r.total+' pages.');\"",
+    "seo:webp": "node scripts/convert-blog-default-webp.js",
+    "deploy": "npm run seo:predeploy && wrangler pages deploy . --project-name longf88 --branch main --commit-dirty=true",
     "cf:login": "wrangler login",
     "cf:logout": "wrangler logout",
     "cf:whoami": "wrangler whoami",
@@ -33,6 +41,6 @@
     "form-data": "^4.0.5",
     "glob": "^11.0.3",
     "sharp": "^0.34.4",
-    "wrangler": "^4.53.1"
+    "wrangler": "^4.134.0"
   }
 }

@@ -43,7 +43,7 @@
             .replace(/"/g, '&quot;');
     }
 
-    var DEFAULT_BLOG_IMAGE = '/images/blog-default.png';
+    var DEFAULT_BLOG_IMAGE = '/images/blog-default.webp';
 
     function postImageSrc(post) {
         var img = (post.featured_image || '').trim();

@@ -227,10 +227,16 @@ function patchPersonSchema(html, fileName) {
 }
 
 function patchBrokenJsonLdScript(html) {
-  return html.replace(
+  let out = html.replace(
     /(\]\s*\n\s*\}\s*)\n(\s*<script type="application\/ld\+json">)/g,
     '$1\n    </script>\n$2',
-  ).replace(/\n\s*<\/script>\s*\n\s*<\/head>/g, '\n</head>');
+  );
+  out = out.replace(
+    /(<script type="application\/ld\+json">[\s\S]*?)(\n\s*\}\s*\n)(\s*<\/head>)/g,
+    (_, body, jsonEnd, headEnd) =>
+      body.includes('</script>') ? body + jsonEnd + headEnd : body + jsonEnd + '    </script>\n' + headEnd,
+  );
+  return out;
 }
 
 function patchPersonExpertiseFields(html) {

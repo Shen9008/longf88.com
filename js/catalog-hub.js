@@ -111,6 +111,12 @@
     function renderGameShelves(mount, bundleKey, data) {
         const bundle = data[bundleKey];
         const shelves = bundle && bundle.shelves ? bundle.shelves : [];
+        const hubHref =
+            bundleKey === 'liveCasino'
+                ? '/live-casino'
+                : bundleKey === 'promotions'
+                  ? '/promotions'
+                  : '/slots';
         const noteText = (data.updatedNote && String(data.updatedNote).trim()) || '';
         if (noteText) {
             const note = document.createElement('p');
@@ -145,46 +151,71 @@
 
             (shelf.games || []).forEach(function (g, gameIndex) {
                 const hue = g.hue && HUES.has(g.hue) ? g.hue : 'gold';
-                const art = document.createElement('div');
-                art.className = 'game-tile__media game-tile__media--hue-' + hue;
                 const imageSrc = resolveGameImage(bundleKey, shelfIndex, gameIndex, g);
+
+                const art = document.createElement('div');
+                art.className =
+                    'game-tile__media game-tile__media--hue-' + hue + (imageSrc ? '' : '');
                 if (imageSrc) {
                     const img = document.createElement('img');
                     img.src = imageSrc;
                     img.alt = '';
-                    img.width = 320;
-                    img.height = 200;
+                    img.width = 240;
+                    img.height = 360;
                     img.loading = 'lazy';
                     img.decoding = 'async';
                     art.appendChild(img);
+
+                    const top = document.createElement('div');
+                    top.className = 'game-tile__top';
+                    const badge = document.createElement('span');
+                    badge.className = 'game-tile__badge';
+                    badge.textContent = g.tag || 'Guide';
+                    top.appendChild(badge);
+                    art.appendChild(top);
+
+                    const watch = document.createElement('a');
+                    watch.className = 'game-tile__watch btn btn--gold btn--sm';
+                    watch.href = hubHref;
+                    watch.textContent = 'Explore hub';
+                    art.appendChild(watch);
+
+                    const body = document.createElement('div');
+                    body.className = 'game-tile__body game-tile__body--poster';
+                    const name = document.createElement('h3');
+                    name.className = 'game-tile__name';
+                    name.textContent = g.name || '';
+                    const meta = document.createElement('p');
+                    meta.className = 'game-tile__meta';
+                    meta.textContent = [g.provider, g.hint].filter(Boolean).join(' · ');
+                    body.appendChild(name);
+                    body.appendChild(meta);
+                    art.appendChild(body);
                 } else {
                     art.setAttribute('aria-hidden', 'true');
                 }
 
-                const body = document.createElement('div');
-                body.className = 'game-tile__body';
-
-                const tag = document.createElement('span');
-                tag.className = 'game-tile__tag';
-                tag.textContent = g.tag || '';
-
-                const name = document.createElement('h3');
-                name.className = 'game-tile__name';
-                name.textContent = g.name || '';
-
-                const meta = document.createElement('p');
-                meta.className = 'game-tile__meta';
-                meta.textContent = [g.provider, g.hint].filter(Boolean).join(' · ');
-
-                body.appendChild(tag);
-                body.appendChild(name);
-                body.appendChild(meta);
-
                 const tile = document.createElement('article');
-                tile.className = 'game-tile';
+                tile.className = 'game-tile game-tile--poster';
                 tile.setAttribute('role', 'listitem');
                 tile.appendChild(art);
-                tile.appendChild(body);
+                if (!imageSrc) {
+                    const fallback = document.createElement('div');
+                    fallback.className = 'game-tile__body';
+                    const tag = document.createElement('span');
+                    tag.className = 'game-tile__tag';
+                    tag.textContent = g.tag || '';
+                    const name = document.createElement('h3');
+                    name.className = 'game-tile__name';
+                    name.textContent = g.name || '';
+                    const meta = document.createElement('p');
+                    meta.className = 'game-tile__meta';
+                    meta.textContent = [g.provider, g.hint].filter(Boolean).join(' · ');
+                    fallback.appendChild(tag);
+                    fallback.appendChild(name);
+                    fallback.appendChild(meta);
+                    tile.appendChild(fallback);
+                }
                 track.appendChild(tile);
             });
 

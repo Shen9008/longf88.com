@@ -1,4 +1,5 @@
 /* LongFu88 Asia — light theme: soft red / white gradients + red accents */
+@import url("premium-ui.css");
 
 :root {
     /* Standard hero / banner rhythm (layout stability + future image slots) */

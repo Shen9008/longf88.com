@@ -9,6 +9,10 @@
 
     const GAME_ART = {
         slots: [
+            'images/games/premium/poster-megaways.webp',
+            'images/games/premium/poster-hold-spin.webp',
+            'images/games/premium/poster-fishing.webp',
+            'images/games/premium/poster-classic-fruit.webp',
             'images/games/mw-bonanza.webp',
             'images/games/mw-gonzo.webp',
             'images/games/mw-dog-house.webp',
@@ -22,6 +26,10 @@
             'images/games/jp-hold-win.webp'
         ],
         liveCasino: [
+            'images/games/premium/poster-live-baccarat.webp',
+            'images/games/premium/poster-live-roulette.webp',
+            'images/games/premium/poster-live-blackjack.webp',
+            'images/games/premium/poster-game-show.webp',
             'images/games/live-lightning-roulette.webp',
             'images/games/live-baccarat-nc.webp',
             'images/games/live-blackjack-party.webp',
@@ -30,11 +38,11 @@
             'images/games/live-icon-roulette.webp'
         ],
         promotions: [
+            'images/games/premium/poster-promo-welcome.webp',
             'images/cta-promo.webp',
             'images/hero-promotions.webp',
-            'images/games/slot-gates-olympus.webp',
-            'images/games/slot-sweet-bonanza.webp',
-            'images/games/live-lightning-roulette.webp'
+            'images/games/premium/poster-megaways.webp',
+            'images/games/premium/poster-live-roulette.webp'
         ]
     };
 
@@ -230,7 +238,11 @@
         const strip = document.createElement('div');
         strip.className = 'sport-visual-strip';
         strip.setAttribute('role', 'presentation');
-        ['images/games/sports-strip-1.webp', 'images/games/sports-strip-2.webp', 'images/games/sports-strip-3.webp'].forEach(
+        [
+            'images/games/premium/strip-sports.webp',
+            'images/games/premium/strip-slots.webp',
+            'images/games/premium/strip-live.webp'
+        ].forEach(
             function (src) {
                 const figure = document.createElement('figure');
                 figure.className = 'sport-visual-strip__item';

@@ -10,16 +10,16 @@
   if (!mount) return;
 
   var ART = [
-    'images/games/slot-gates-olympus.webp',
-    'images/games/slot-sweet-bonanza.webp',
-    'images/games/live-lightning-roulette.webp',
-    'images/games/live-baccarat-nc.webp',
-    'images/games/mw-bonanza.webp',
-    'images/games/mw-gonzo.webp',
-    'images/games/jp-safari.webp',
-    'images/games/slot-fruit-lines.webp',
-    'images/games/live-blackjack-party.webp',
-    'images/games/sports-strip-1.webp'
+    'images/games/premium/poster-megaways.webp',
+    'images/games/premium/poster-hold-spin.webp',
+    'images/games/premium/poster-live-roulette.webp',
+    'images/games/premium/poster-live-baccarat.webp',
+    'images/games/premium/poster-fishing.webp',
+    'images/games/premium/poster-classic-fruit.webp',
+    'images/games/premium/poster-game-show.webp',
+    'images/games/premium/poster-live-blackjack.webp',
+    'images/games/premium/poster-promo-welcome.webp',
+    'images/games/premium/poster-sports-football.webp'
   ];
 
   function esc(s) {

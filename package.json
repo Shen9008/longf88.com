@@ -28,6 +28,7 @@
     "seo:predeploy": "npm run seo:edge-refactor && npm run seo:quick-wins && node scripts/audit-jsonld-head.js && npm run seo:linking && npm run seo:chrome && npm run seo:sitemap",
     "seo:chrome": "node -e \"const r=require('./scripts/lib/inject-seo-chrome.js').injectSeoChrome(); console.log('Static chrome injected into '+r.count+'/'+r.total+' pages.');\"",
     "seo:webp": "node scripts/convert-blog-default-webp.js",
+    "premium:import": "node scripts/import-premium-visuals.js",
     "deploy": "npm run seo:predeploy && wrangler pages deploy . --project-name longf88 --branch main --commit-dirty=true",
     "cf:login": "wrangler login",
     "cf:logout": "wrangler logout",

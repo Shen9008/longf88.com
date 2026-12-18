@@ -7,6 +7,44 @@
         'crimson', 'azure', 'cherry', 'pink', 'slate', 'wine', 'emerald', 'sunset'
     ]);
 
+    const GAME_ART = {
+        slots: [
+            'images/games/mw-bonanza.webp',
+            'images/games/mw-gonzo.webp',
+            'images/games/mw-dog-house.webp',
+            'images/games/mw-werewolf.webp',
+            'images/games/slot-gates-olympus.webp',
+            'images/games/slot-sweet-bonanza.webp',
+            'images/games/slot-fruit-lines.webp',
+            'images/games/slot-orb-collectors.webp',
+            'images/games/jp-safari.webp',
+            'images/games/jp-must-drop.webp',
+            'images/games/jp-hold-win.webp'
+        ],
+        liveCasino: [
+            'images/games/live-lightning-roulette.webp',
+            'images/games/live-baccarat-nc.webp',
+            'images/games/live-blackjack-party.webp',
+            'images/games/live-icon-baccarat.webp',
+            'images/games/live-icon-blackjack.webp',
+            'images/games/live-icon-roulette.webp'
+        ],
+        promotions: [
+            'images/cta-promo.webp',
+            'images/hero-promotions.webp',
+            'images/games/slot-gates-olympus.webp',
+            'images/games/slot-sweet-bonanza.webp',
+            'images/games/live-lightning-roulette.webp'
+        ]
+    };
+
+    function resolveGameImage(bundleKey, shelfIndex, gameIndex, game) {
+        if (game && game.image) return game.image;
+        const pool = GAME_ART[bundleKey];
+        if (!pool || !pool.length) return '';
+        return pool[(shelfIndex * 11 + gameIndex) % pool.length];
+    }
+
     function esc(s) {
         if (s == null) return '';
         return String(s)
@@ -83,7 +121,7 @@
 
         renderProviderStrip(bundle, mount, bundleKey);
 
-        shelves.forEach(function (shelf) {
+        shelves.forEach(function (shelf, shelfIndex) {
             const sid = 'shelf-' + String(shelf.id || 'row').replace(/[^a-z0-9-]/gi, '-');
             const wrap = document.createElement('section');
             wrap.className = 'game-shelf';
@@ -105,11 +143,23 @@
             track.className = 'game-shelf__track';
             track.setAttribute('role', 'list');
 
-            (shelf.games || []).forEach(function (g) {
+            (shelf.games || []).forEach(function (g, gameIndex) {
                 const hue = g.hue && HUES.has(g.hue) ? g.hue : 'gold';
                 const art = document.createElement('div');
                 art.className = 'game-tile__media game-tile__media--hue-' + hue;
-                art.setAttribute('aria-hidden', 'true');
+                const imageSrc = resolveGameImage(bundleKey, shelfIndex, gameIndex, g);
+                if (imageSrc) {
+                    const img = document.createElement('img');
+                    img.src = imageSrc;
+                    img.alt = '';
+                    img.width = 320;
+                    img.height = 200;
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    art.appendChild(img);
+                } else {
+                    art.setAttribute('aria-hidden', 'true');
+                }
 
                 const body = document.createElement('div');
                 body.className = 'game-tile__body';
@@ -146,6 +196,26 @@
 
     function renderSports(mount, data) {
         const sp = data.sports || {};
+        const strip = document.createElement('div');
+        strip.className = 'sport-visual-strip';
+        strip.setAttribute('role', 'presentation');
+        ['images/games/sports-strip-1.webp', 'images/games/sports-strip-2.webp', 'images/games/sports-strip-3.webp'].forEach(
+            function (src) {
+                const figure = document.createElement('figure');
+                figure.className = 'sport-visual-strip__item';
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = '';
+                img.width = 400;
+                img.height = 225;
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                figure.appendChild(img);
+                strip.appendChild(figure);
+            }
+        );
+        mount.appendChild(strip);
+
         const disclaimer = document.createElement('div');
         disclaimer.className = 'catalog-disclaimer catalog-disclaimer--box';
         var inner = '';

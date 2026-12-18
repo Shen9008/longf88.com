@@ -1,3 +1,9 @@
+# Legacy banner asset paths → deployed /images heroes
+/assets/img/banners/slots.webp /images/hero-slots.webp 301
+/assets/img/banners/live-casino.webp /images/hero-live-casino.webp 301
+/assets/img/banners/promo.webp /images/hero-promotions.webp 301
+/assets/img/banners/faq.webp /images/hero-about.webp 301
+
 # Host / protocol → https://longf88.com (final), single hop where Pages sees the request
 http://longf88.com/* https://longf88.com/:splat 301
 http://www.longf88.com/* https://longf88.com/:splat 301

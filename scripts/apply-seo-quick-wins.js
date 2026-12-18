@@ -227,16 +227,24 @@ function patchPersonSchema(html, fileName) {
 }
 
 function patchBrokenJsonLdScript(html) {
-  let out = html.replace(
-    /(\]\s*\n\s*\}\s*)\n(\s*<script type="application\/ld\+json">)/g,
-    '$1\n    </script>\n$2',
-  );
-  out = out.replace(
-    /(<script type="application\/ld\+json">[\s\S]*?)(\n\s*\}\s*\n)(\s*<\/head>)/g,
-    (_, body, jsonEnd, headEnd) =>
-      body.includes('</script>') ? body + jsonEnd + headEnd : body + jsonEnd + '    </script>\n' + headEnd,
-  );
-  return out;
+  const headEnd = html.indexOf('</head>');
+  if (headEnd === -1) return html;
+  const head = html.slice(0, headEnd);
+  const tail = html.slice(headEnd);
+  const headProbe = `${head}\n</head>`;
+  const re =
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>|<script type="application\/ld\+json">([\s\S]*?)(?=<\/head>)/g;
+  let fixedHead = head;
+  let m;
+  while ((m = re.exec(headProbe)) !== null) {
+    if (m[2] !== undefined) {
+      const insertAt = m.index + m[0].length;
+      fixedHead =
+        fixedHead.slice(0, insertAt) + '\n    </script>' + fixedHead.slice(insertAt);
+      re.lastIndex = insertAt + 16;
+    }
+  }
+  return fixedHead === head ? html : fixedHead + tail;
 }
 
 function patchPersonExpertiseFields(html) {
